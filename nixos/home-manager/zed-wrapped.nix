@@ -39,6 +39,7 @@
         vscode-html-languageserver
         vscode-css-languageserver
         tailwindcss-language-server
+        emmet-language-server
         yaml-language-server
       ]
     );

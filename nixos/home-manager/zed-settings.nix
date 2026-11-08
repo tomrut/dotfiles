@@ -100,6 +100,13 @@
           };
         };
 
+        emmet-language-server = {
+          binary = {
+            path = "${pkgs.emmet-language-server}/bin/emmet-language-server";
+            arguments = [ "--stdio" ];
+          };
+        };
+
         jdtls = {
           settings = {
             java_home = "${pkgs.jdk21}";
@@ -180,6 +187,7 @@
       "html"
       "tsgo"
       "java"
+      "emmet"
       # react-typescript-snippets
     ];
 

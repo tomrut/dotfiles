@@ -23,6 +23,7 @@
     typescript-language-server
     tailwindcss-language-server
     vscode-langservers-extracted
+    emmet-language-server
     yaml-language-server
     jdt-language-server
   ];
