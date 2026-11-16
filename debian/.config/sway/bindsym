@@ -13,6 +13,10 @@ bindsym $mod+q kill
 # toggle
 bindsym $mod+b bar mode toggle
 
+# toggle idle
+bindsym $mod+y inhibit_idle open
+bindsym $mod+Shift+y inhibit_idle none
+
 # Start your launcher
 bindsym $mod+d exec $launcher
 bindsym $mod+t exec foot -T htop -e htop
@@ -130,6 +134,8 @@ bindsym $mod+space focus mode_toggle
 # Move focus to the parent container
 bindsym $mod+a focus parent
 bindsym $mod+Backspace output eDP-1 toggle
+bindsym $mod+Backslash output "Eizo Nanao Corporation EV2450 66847099" disable
+bindsym ctrl+$mod+Backslash output "Eizo Nanao Corporation EV2450 66847099" enable
 bindsym --locked XF86Display output eDP-1 power toggle
 bindsym XF86WLAN exec $term -T nmtui nmtui
 

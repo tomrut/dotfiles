@@ -1,10 +1,11 @@
 # Update dbus environments with display variables
 exec export PATH=$PATH:/home/tomek/.nix-profile/bin
+exec export XDG_CURRENT_DESKTOP=sway
 exec systemctl --user stop pipewire
 exec systemctl --user start pipewire
-exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK DBUS_SESSION_BUS_ADDRESS
+exec "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK DBUS_SESSION_BUS_ADDRESS XDG_CURRENT_DESKTOP=sway "
 # Import environment variables for user systemd service manager
-exec systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK DBUS_SESSION_BUS_ADDRESS
+#exec "systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK DBUS_SESSION_BUS_ADDRESS XDG_CURRENT_DESKTOP=sway "
 exec_always ~/bin/setup_wl_displays.sh
 exec_always --no-startup-id foot --server
 exec gammastep -l 50.000:19.900 &

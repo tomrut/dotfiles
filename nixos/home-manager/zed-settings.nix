@@ -156,6 +156,7 @@
           "tailwindcss-intellisense-css"
           "typescript-language-server"
           "!eslint"
+          "!typescript-ls"
           "!vtsls"
           "..."
         ];
@@ -163,11 +164,13 @@
           "tailwindcss-intellisense-css"
           "typescript-language-server"
           "!eslint"
+          "!typescript-ls"
           "!vtsls"
           "..."
         ];
         JavaScript.language_servers = [
           "typescript-language-server"
+          "!typescript-ls"
           "!vtsls"
         ];
         CSS = {
@@ -176,6 +179,7 @@
             "vscode-css-language-server"
             "!eslint"
             "!vtsls"
+            "!typescript-ls"
             "..."
           ];
         };
