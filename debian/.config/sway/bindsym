@@ -211,7 +211,7 @@ bindsym $mod+c exec galculator
 bindsym $mod+w exec firefox
 bindsym $mod+e exec $term -T ranger -e ranger
 bindsym $mod+p exec keepassxc
-bindsym $mod+m exec vlc
+bindsym $mod+m exec $term -T cmus -e cmus
 bindsym $mod+s exec /home/tomek/.nix-profile/bin/nixGLIntel /home/tomek/.nix-profile/bin/zeditor
 bindsym $mod+n exec $term -T notes -D ~/docs/notes /home/tomek/.nix-profile/bin/nvim index.md
 
