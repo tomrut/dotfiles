@@ -27,7 +27,7 @@ coretemp_min_max() {
 
   # Output rounded whole °C as min,max
   awk -v min="$min" -v max="$max" \
-    'BEGIN { printf "%.0f,%.0f\n", min / 1000, max / 1000 }'
+    'BEGIN { printf "%.0f-%.0f\n", min / 1000, max / 1000 }'
 }
 
 max_thermal_zone_temp() {
@@ -78,7 +78,7 @@ fi
 
 bat0=$(battery 0)
 bat1=$(battery 1)
-cpu_temp="$(coretemp_min_max);$(max_thermal_zone_temp)°C"
+cpu_temp="$(coretemp_min_max)°C $(max_thermal_zone_temp)°C"
 
 mem=$(free -m | grep -E "Pami|Mem" | awk '{print ($3/$2)*100}')
 mem_rounded=$(printf "%.0f" "${mem/./,}")
