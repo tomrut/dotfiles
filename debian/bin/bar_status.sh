@@ -2,6 +2,52 @@
 
 date=$(date +%d\ %B\ %Y\ ❙\ \ \ %H:%M)
 
+coretemp_min_max() {
+  local dir label_file input_file label value min= max=
+
+  for dir in /sys/class/hwmon/hwmon*; do
+    [[ -r "$dir/name" && $(<"$dir/name") == coretemp ]] || continue
+
+    for label_file in "$dir"/temp*_label; do
+      [[ -r "$label_file" ]] || continue
+      label=$(<"$label_file")
+      [[ "$label" == "Core "* ]] || continue
+
+      input_file="${label_file%_label}_input"
+      [[ -r "$input_file" ]] || continue
+      value=$(<"$input_file")
+      [[ "$value" =~ ^[0-9]+$ ]] || continue
+
+      if [[ -z "$min" || "$value" -lt "$min" ]]; then min=$value; fi
+      if [[ -z "$max" || "$value" -gt "$max" ]]; then max=$value; fi
+    done
+  done
+
+  [[ -n "$min" ]] || return 1
+
+  # Output rounded whole °C as min,max
+  awk -v min="$min" -v max="$max" \
+    'BEGIN { printf "%.0f,%.0f\n", min / 1000, max / 1000 }'
+}
+
+max_thermal_zone_temp() {
+  local max= file temp
+
+  for file in /sys/class/thermal/thermal_zone*/temp; do
+    [[ -r "$file" ]] || continue
+    temp=$(<"$file")
+    [[ "$temp" =~ ^[0-9]+$ ]] || continue
+
+    if [[ -z "$max" || "$temp" -gt "$max" ]]; then
+      max=$temp
+    fi
+  done
+
+  [[ -n "$max" ]] || return 1
+  # Thermal-zone values are usually millidegrees Celsius; print °C.
+  awk -v max="$max" 'BEGIN { printf "%.0f", max / 1000 }'
+}
+
 battery() {
   local bat_no=$1
   if [ -f "/sys/class/power_supply/BAT${bat_no}/status" ]; then
@@ -32,7 +78,8 @@ fi
 
 bat0=$(battery 0)
 bat1=$(battery 1)
-cpu_temp="$(awk '{x += $1} END{ printf "%.0f", x / NR / 1000}' /sys/class/thermal/thermal_zone*/temp)°C"
+cpu_temp="$(coretemp_min_max);$(max_thermal_zone_temp)°C"
+
 mem=$(free -m | grep -E "Pami|Mem" | awk '{print ($3/$2)*100}')
 mem_rounded=$(printf "%.0f" "${mem/./,}")
 cpu_util=$(vmstat 1 2 | tail -1 | awk '{print 100 - $15""}')
