@@ -52,8 +52,6 @@
     jq
     playerctl
     cmus
-    upower
-    upower-notify
     ranger
     pulsemixer
     batmon

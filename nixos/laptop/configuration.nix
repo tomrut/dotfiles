@@ -85,11 +85,6 @@
   };
 
   services.thermald.enable = true;
-  services.upower = {
-    enable = true;
-    timeCritical = 900;
-    criticalPowerAction = "PowerOff";
-  };
 
   services.power-profiles-daemon.enable = false;
   services.tlp = {
@@ -115,7 +110,7 @@
     };
   };
 
-  services.journald.extraConfig = "SystemMaxUse=100M";
+  services.journald.settings.Journal.SystemMaxUse="100M";
 
   # Set your time zone.
   time.timeZone = "Europe/Warsaw";

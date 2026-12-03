@@ -26,7 +26,7 @@ in
     pkgs.yt-dlp
     pkgs.mpv
     pkgs.keepassxc
-    pkgs.libreoffice-still
+    pkgs.libreoffice-stable
     pkgs.material-design-icons
     pkgs.nerd-fonts.fira-code
     # pkgs.nerd-fonts.fira-mono
