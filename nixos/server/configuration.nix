@@ -37,7 +37,6 @@
 
     network = {
       enable = true;
-      udhcpc.enable = false;
       flushBeforeStage2 = true;
       ssh = {
         enable = true;
