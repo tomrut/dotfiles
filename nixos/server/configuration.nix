@@ -32,7 +32,6 @@
     ];
     systemd =
       {
-        enable = true;
         users.root.shell = "/usr/bin/systemd-tty-ask-password-agent";
       };
 
@@ -69,7 +68,7 @@
     };
   };
 
-  services.journald.extraConfig = "SystemMaxUse=100M";
+  services.journald.settings.Journal.SystemMaxUse="100M";
 
   services.samba = {
     enable = true;
@@ -216,7 +215,6 @@
   boot.initrd.luks.devices = {
     system = {
       device = "/dev/disk/by-id/ata-SK_hynix_SC401_SATA_256GB_MI93T009511203I0U-part2";
-      preLVM = true;
       allowDiscards = true;
     };
   };
