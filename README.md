@@ -27,7 +27,7 @@ There are three nixos configurations + common modules
 ``  sudo nixos-rebuild switch --no-write-lock-file --flake .#nixos-laptop``
 
 ## Thinkad T14 gen 3 modem reset on resume
-``
+`
 sudo tee /usr/lib/systemd/system-sleep/90-reset-wwan >/dev/null <<'EOF'
 #!/bin/sh
 [ "$1" = post ] || exit 0
@@ -37,7 +37,7 @@ EOF
 
 sudo chmod 755 /usr/lib/systemd/system-sleep/90-reset-wwan
 
-``
+`
 
 ## TPM2 for Luks
 
