@@ -136,7 +136,7 @@ bindsym $mod+a focus parent
 bindsym $mod+Backspace output eDP-1 toggle
 bindsym $mod+Backslash output "Eizo Nanao Corporation EV2450 66847099" disable
 bindsym ctrl+$mod+Backslash output "Eizo Nanao Corporation EV2450 66847099" enable
-bindsym --locked XF86Display output eDP-1 power toggle
+bindsym --locked XF86Display exec wdisplays
 bindsym XF86WLAN exec $term -T nmtui nmtui
 
 bindsym XF86Webcam exec shotwell
