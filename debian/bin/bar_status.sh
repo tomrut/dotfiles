@@ -52,16 +52,16 @@ battery() {
   local bat_no=$1
   if [ -f "/sys/class/power_supply/BAT${bat_no}/status" ]; then
     prct=$(cat "/sys/class/power_supply/BAT${bat_no}/capacity")
+    chrg=$(cat "/sys/class/power_supply/BAT${bat_no}/status")
 
-    if [[ $prct -lt 20 ]]; then
+    if [[ $chrg != "Charging" && $prct -lt 20 ]]; then
       swaynag -m "Your battery level is low ${prct} %"
     fi
 
-    if [[ $prct -lt 10 ]]; then
+    if [[ $chrg != "Charging" && $prct -lt 10 ]]; then
       systemctl shutdown
     fi
 
-    chrg=$(cat "/sys/class/power_supply/BAT${bat_no}/status")
     icon=" "
     echo " ${icon}  ${prct}% ${chrg} ❙"
   else
