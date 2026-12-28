@@ -52,6 +52,8 @@ bindsym XF86Launch1 exec $powermenu
 # umount drive
 bindsym $mod+u exec umount /run/media/tomek/$(ls /run/media/tomek | wofi --prompt "Select drive to umount" --dmenu)
 
+bindsym Ctrl+k exec cat ~/.config/sway/bindsym | grep bindsym | sed 's/bindsym[[:space:]]*//' | wofi --prompt "Find bindsym" --dmenu
+
 #
 # Move your focus around
 bindsym $mod+$left focus left
