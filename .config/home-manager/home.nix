@@ -37,8 +37,6 @@
     # # Adds the 'hello' command to your environment. It prints a friendly
     # # "Hello, world!" when run.
     # pkgs.hello
-    mc
-    lazygit
     git
     openssh
 
@@ -89,6 +87,12 @@
   #
   home.sessionVariables = {
     EDITOR = "nvim";
+  };
+
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true; # see note on other shells below
+    nix-direnv.enable = true;
   };
 
   # https://nix-community.github.io/home-manager/options/home-manager/programs/index.html

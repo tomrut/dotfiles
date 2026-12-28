@@ -26,6 +26,11 @@
     vscode-js-debug
     yaml-language-server
     jdt-language-server
+
+    # python development
+    ruff
+    pyrefly
+    ty
   ];
 
   programs.zed-editor = {
@@ -41,6 +46,10 @@
         tailwindcss-language-server
         emmet-language-server
         yaml-language-server
+        # python development
+        ruff
+        pyrefly
+        ty
       ]
     );
 

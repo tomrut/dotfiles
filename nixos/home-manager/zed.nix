@@ -26,6 +26,11 @@
     emmet-language-server
     yaml-language-server
     jdt-language-server
+
+    # python development
+    ruff
+    pyrefly
+    ty
   ];
 
   programs.zed-editor = {

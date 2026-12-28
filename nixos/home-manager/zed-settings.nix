@@ -152,6 +152,23 @@
           };
         };
 
+        "Python" = {
+          "language_servers" = [
+            "ty"
+            "pyrefly"
+            "!basedpyright"
+          ];
+
+          "code_actions_on_format" = {
+            "source.organizeImports.ruff" = true;
+          };
+          "formatter" = {
+            "language_server" = {
+              "name" = "ruff";
+            };
+          };
+        };
+
         TypeScript.language_servers = [
           "tailwindcss-intellisense-css"
           "typescript-language-server"
