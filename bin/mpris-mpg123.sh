@@ -68,7 +68,6 @@ MPG123_PID=$!
 for _ in {1..50}; do
   [[ -p "$FIFO" ]] && break
   kill -0 "$MPG123_PID" 2>/dev/null || {
-    # cat "$LOG" >&2
     echo "mpg123 exited before creating its control FIFO." >&2
     exit 1
   }
@@ -76,7 +75,6 @@ for _ in {1..50}; do
 done
 
 if [[ ! -p "$FIFO" ]]; then
-  #cat "$LOG" >&2
   echo "mpg123 did not create the expected FIFO: $FIFO" >&2
   exit 1
 fi
