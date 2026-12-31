@@ -1,0 +1,1 @@
+/home/tomek/bin/mpris-mpg123.sh
